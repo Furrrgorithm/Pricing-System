@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tiny's Cake and Dessert — Cake Pricing System</title>
+    <meta
+      name="description"
+      content="Web-based cake pricing system based on ingredient and labor costs for Tiny Cakes and Dessert."
+    />
+    <meta property="og:title" content="Tiny's Cake and Dessert — Cake Pricing System" />
+    <meta
+      property="og:description"
+      content="Web-based cake pricing system based on ingredient and labor costs for Tiny Cakes and Dessert."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell" id="appShell">
+      <!-- Top Header Bar -->
+      <header class="top-header">
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menuToggle"
+          aria-label="Toggle navigation labels"
+          aria-expanded="false"
+        >
+          <span class="menu-bars" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+
+        <div class="brand-wrap">
+          <h1 class="brand-title">Tiny’s Cake and Dessert</h1>
+        </div>
+
+        <div class="brand-badge" title="Tiny's Cake and Dessert — Brgy. Gregoria de Jesus, GMA, Cavite">
+          <svg
+            viewBox="0 0 120 120"
+            class="bakery-seal"
+            role="img"
+            aria-label="Tiny's Cake and Dessert Seal"
+          >
+            <defs>
+              <path
+                id="sealTextTop"
+                d="M 18,60 A 42,42 0 1,1 102,60"
+              />
+              <path
+                id="sealTextBottom"
+                d="M 103,64 A 43,43 0 1,1 17,64"
+              />
+            </defs>
+            <!-- Outer dashed festive ring -->
+            <circle
+              cx="60"
+              cy="60"
+              r="55"
+              fill="#FFF8DF"
+              stroke="#C93B2B"
+              stroke-width="3.5"
+              stroke-dasharray="7 5"
+            />
+            <circle
+              cx="60"
+              cy="60"
+              r="51"
+              fill="none"
+              stroke="#2E7D32"
+              stroke-width="2"
+              stroke-dasharray="5 7"
+              stroke-dashoffset="3"
+            />
+            <circle cx="60" cy="60" r="35" fill="#FFFDF5" stroke="#E9D89B" stroke-width="1" />
+
+            <!-- Circular seal text -->
+            <text font-size="6.4" font-weight="700" fill="#4A3F35" letter-spacing="0.8">
+              <textPath href="#sealTextTop" startOffset="50%" text-anchor="middle">
+                THANK YOU FOR LETTING US SWEETEN
+              </textPath>
+            </text>
+            <text font-size="6.4" font-weight="700" fill="#4A3F35" letter-spacing="1.2">
+              <textPath href="#sealTextBottom" startOffset="50%" text-anchor="middle">
+                YOUR DAY
+              </textPath>
+            </text>
+
+            <!-- Cute Cat Cupcake Mascot -->
+            <path
+              d="M46 53 L49 62 L71 62 L74 53 Z"
+              fill="#F3D69A"
+              stroke="#5A4634"
+              stroke-width="1.4"
+              stroke-linejoin="round"
+            />
+            <line x1="53" y1="53" x2="54" y2="62" stroke="#5A4634" stroke-width="1" />
+            <line x1="60" y1="53" x2="60" y2="62" stroke="#5A4634" stroke-width="1" />
+            <line x1="67" y1="53" x2="66" y2="62" stroke="#5A4634" stroke-width="1" />
+            <!-- Frosting cat head -->
+            <path
+              d="M43 53 C42 44, 46 39, 49 36 L48 28 L55 33 C58 32, 62 32, 65 33 L72 28 L71 36 C74 39, 78 44, 77 53 Z"
+              fill="#F9EFE3"
+              stroke="#5A4634"
+              stroke-width="1.5"
+              stroke-linejoin="round"
+            />
+            <circle cx="54" cy="44" r="1.4" fill="#5A4634" />
+            <circle cx="66" cy="44" r="1.4" fill="#5A4634" />
+            <path d="M58 47 Q60 49 62 47" fill="none" stroke="#5A4634" stroke-width="1.2" stroke-linecap="round" />
+
+            <!-- TINY label -->
+            <text
+              x="60"
+              y="76"
+              text-anchor="middle"
+              font-size="14"
+              font-weight="800"
+              fill="#7E4EB8"
+              letter-spacing="1"
+            >
+              TINY
+            </text>
+            <text x="60" y="83" text-anchor="middle" font-size="4.8" fill="#6B5E53">
+              cakes &amp; desserts
+            </text>
+          </svg>
+        </div>
+      </header>
+
+      <!-- Workspace Body: Left Sidebar + Main Viewport -->
+      <div class="workspace-body">
+        <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+          <nav class="nav-list">
+            <button
+              type="button"
+              class="nav-item is-active"
+              data-view="recipes"
+              aria-current="page"
+              title="Recipes"
+            >
+              <span class="nav-icon" aria-hidden="true">
+                <!-- Chef Hat Icon -->
+                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 42h28v10a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4V42z" />
+                  <path d="M18 42c-7-2-11-9-9-16 2-6 8-10 14-9 3-5 15-5 18 0 6-1 12 3 14 9 2 7-2 14-9 16" />
+                  <path d="M22 48h20" />
+                </svg>
+              </span>
+              <span class="nav-label">Recipes</span>
+            </button>
+
+            <button
+              type="button"
+              class="nav-item"
+              data-view="pricing"
+              title="Cake Pricing"
+            >
+              <span class="nav-icon" aria-hidden="true">
+                <!-- Cake with Candle Icon -->
+                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M8 52h48" />
+                  <rect x="12" y="34" width="40" height="18" rx="3" />
+                  <path d="M12 41c4 3 8 3 12 0s8-3 12 0 8 3 12 0 4-1 4-1" />
+                  <rect x="29" y="21" width="6" height="13" rx="1.5" />
+                  <path d="M32 10c3 4 4 7 0 10-4-3-3-6 0-10z" />
+                </svg>
+              </span>
+              <span class="nav-label">Cake Pricing</span>
+            </button>
+
+            <button
+              type="button"
+              class="nav-item"
+              data-view="ingredients"
+              title="Ingredients"
+            >
+              <span class="nav-icon" aria-hidden="true">
+                <!-- Box of Groceries Icon -->
+                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 34h40l-4 20H16l-4-20z" />
+                  <path d="M8 34l6-8h36l6 8" />
+                  <path d="M20 26V14a3 3 0 0 1 3-3h4a3 3 0 0 1 3 3v12" />
+                  <path d="M34 26V17h8v9" />
+                  <circle cx="46" cy="21" r="4.5" />
+                  <path d="M24 41v7M32 41v7M40 41v7" />
+                </svg>
+              </span>
+              <span class="nav-label">Ingredients</span>
+            </button>
+
+            <button
+              type="button"
+              class="nav-item"
+              data-view="history"
+              title="History"
+            >
+              <span class="nav-icon" aria-hidden="true">
+                <!-- History Clock Arrow Icon -->
+                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M13 24A21 21 0 1 1 16 46" />
+                  <polyline points="8 15 12 26 23 23" />
+                  <polyline points="32 20 32 33 41 38" />
+                </svg>
+              </span>
+              <span class="nav-label">History</span>
+            </button>
+          </nav>
+
+          <div class="sidebar-footer" id="sidebarFooter">
+            <div class="shop-meta">
+              <strong>Owner: Adri</strong>
+              <span>GMA, Cavite</span>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Main Content Viewport -->
+        <main class="main-canvas" id="mainCanvas">
+          <!-- VIEW 1: RECIPES -->
+          <section class="view-panel is-active" id="view-recipes" aria-labelledby="recipesHeading">
+            <div class="view-intro">
+              <div>
+                <h2 id="recipesHeading" class="view-title">Signature Recipes</h2>
+                <p class="view-subtitle">
+                  Select a dessert card to inspect its fractional ingredient quantities, labor cost, and suggested price.
+                </p>
+              </div>
+              <button type="button" class="btn-secondary-pill" id="openNewRecipeBtn">
+                + Add Recipe
+              </button>
+            </div>
+
+            <div class="recipes-grid" id="recipesGrid"></div>
+          </section>
+
+          <!-- VIEW 2: CAKE PRICING -->
+          <section class="view-panel" id="view-pricing" aria-labelledby="pricingHeading">
+            <div class="soft-board">
+              <div class="board-header-row">
+                <div>
+                  <h2 id="pricingHeading" class="sr-only">Cake Pricing Calculator</h2>
+                  <p class="pricing-instruction">
+                    *Click the arrows to select the fractional amount (cups, teaspoons, kilos, or pieces) and labor hours used for the order.
+                  </p>
+                </div>
+                <div class="rate-summary-inline" id="pricingRateSummary"></div>
+              </div>
+
+              <div class="pricing-grid" id="pricingGrid"></div>
+
+              <div class="pricing-toolbar">
+                <div class="add-row-control">
+                  <select id="addIngredientSelect" class="inline-select" aria-label="Add another ingredient to calculation">
+                    <option value="">+ Add another ingredient...</option>
+                  </select>
+                  <button type="button" class="btn-secondary-pill" id="addIngredientRowBtn">
+                    Add
+                  </button>
+                </div>
+                <button type="button" class="btn-text-link" id="resetPricingBtn">
+                  Reset Quantities
+                </button>
+              </div>
+
+              <div class="compute-action-wrap">
+                <button type="button" class="btn-compute" id="computeBtn">
+                  Compute
+                </button>
+              </div>
+
+              <!-- Computed Result Panel -->
+              <div class="computation-result" id="computationResult" hidden>
+                <div class="result-top-bar">
+                  <div>
+                    <h3 class="result-title">Automated Cost Breakdown &amp; Suggested Price</h3>
+                    <p class="result-note">
+                      Calculated using live ingredient master prices and owner labor rate.
+                    </p>
+                  </div>
+                  <div class="result-order-inputs">
+                    <input
+                      type="text"
+                      id="orderNameInput"
+                      class="pill-text-input"
+                      placeholder="Order name (e.g., 8-inch Chocolate Cake)"
+                      aria-label="Order name"
+                    />
+                    <input
+                      type="text"
+                      id="orderCustomerInput"
+                      class="pill-text-input"
+                      placeholder="Customer / batch note (optional)"
+                      aria-label="Customer or batch note"
+                    />
+                  </div>
+                </div>
+
+                <div class="breakdown-columns">
+                  <div class="breakdown-table-wrap">
+                    <table class="breakdown-table">
+                      <thead>
+                        <tr>
+                          <th>Ingredient</th>
+                          <th>Qty Used</th>
+                          <th>Unit Basis</th>
+                          <th class="num-col">Cost</th>
+                        </tr>
+                      </thead>
+                      <tbody id="breakdownTableBody"></tbody>
+                    </table>
+                  </div>
+
+                  <div class="summary-card">
+                    <div class="summary-row">
+                      <span>Total Ingredient Cost</span>
+                      <strong class="mono-num" id="sumIngredientCost">₱0.00</strong>
+                    </div>
+                    <div class="summary-row">
+                      <span id="sumLaborLabel">Labor Cost (0 hrs)</span>
+                      <strong class="mono-num" id="sumLaborCost">₱0.00</strong>
+                    </div>
+                    <div class="summary-row summary-divider">
+                      <span>Base Production Cost</span>
+                      <strong class="mono-num" id="sumBaseCost">₱0.00</strong>
+                    </div>
+                    <div class="summary-row">
+                      <label for="pricingMarginInput">Profit Markup (%)</label>
+                      <input
+                        type="number"
+                        id="pricingMarginInput"
+                        class="margin-input mono-num"
+                        min="0"
+                        max="300"
+                        step="5"
+                        value="30"
+                      />
+                    </div>
+                    <div class="summary-row summary-total">
+                      <span>Suggested Selling Price</span>
+                      <strong class="mono-num" id="sumSellingPrice">₱0.00</strong>
+                    </div>
+                    <p class="scope-disclaimer">
+                      Overhead costs (electricity, gas, and packaging) are excluded from this base calculation per shop pricing scope.
+                    </p>
+                    <div class="summary-actions">
+                      <button type="button" class="btn-update-yellow" id="saveHistoryBtn">
+                        Save to History
+                      </button>
+                      <button type="button" class="btn-secondary-pill" id="downloadQuoteBtn">
+                        Download Quote
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- VIEW 3: INGREDIENTS (OWNER MODULE) -->
+          <section class="view-panel" id="view-ingredients" aria-labelledby="ingredientsHeading">
+            <div class="soft-board">
+              <div class="board-header-row">
+                <div>
+                  <h2 id="ingredientsHeading" class="view-title">Master Ingredient Cost List</h2>
+                  <p class="view-subtitle">
+                    Update unit prices (e.g., per kilo of flour and sugar) and labor rate. Changes update all price computations immediately.
+                  </p>
+                </div>
+
+                <div class="owner-settings-bar">
+                  <label class="setting-chip">
+                    <span>Labor Rate (₱/hr)</span>
+                    <input
+                      type="number"
+                      id="ownerLaborRateInput"
+                      class="mono-num"
+                      min="1"
+                      step="5"
+                    />
+                  </label>
+                  <label class="setting-chip">
+                    <span>Default Markup (%)</span>
+                    <input
+                      type="number"
+                      id="ownerDefaultMarkupInput"
+                      class="mono-num"
+                      min="0"
+                      max="300"
+                      step="5"
+                    />
+                  </label>
+                  <button type="button" class="btn-update-yellow" id="saveOwnerSettingsBtn">
+                    UPDATE
+                  </button>
+                </div>
+              </div>
+
+              <div class="ingredients-list" id="ingredientsList"></div>
+
+              <form class="add-ingredient-bar" id="addIngredientForm">
+                <input
+                  type="text"
+                  id="newIngName"
+                  class="ing-pill-input"
+                  placeholder="New ingredient name (e.g., Cream Cheese)"
+                  required
+                />
+                <input
+                  type="number"
+                  id="newIngPrice"
+                  class="ing-pill-input price-input mono-num"
+                  placeholder="Price (₱)"
+                  min="0.01"
+                  step="0.01"
+                  required
+                />
+                <select id="newIngUnit" class="ing-pill-select" aria-label="Base unit">
+                  <option value="kg">per kilo (kg)</option>
+                  <option value="L">per liter (L)</option>
+                  <option value="pc">per piece (pc)</option>
+                  <option value="pack">per pack</option>
+                </select>
+                <button type="submit" class="btn-update-yellow">ADD</button>
+              </form>
+            </div>
+          </section>
+
+          <!-- VIEW 4: HISTORY (REPORT MODULE) -->
+          <section class="view-panel view-history-surface" id="view-history" aria-labelledby="historyHeading">
+            <div class="history-header-bar">
+              <div>
+                <h2 id="historyHeading" class="view-title">Saved Order Cost Breakdown Reports</h2>
+                <p class="view-subtitle">
+                  Expand any dated order record to review ingredient costs, labor costs, suggested selling price, or download a report.
+                </p>
+              </div>
+              <div class="history-filter-wrap">
+                <input
+                  type="search"
+                  id="historySearchInput"
+                  class="history-search-input"
+                  placeholder="Search orders or dates..."
+                  aria-label="Search order history"
+                />
+              </div>
+            </div>
+
+            <div class="history-grid" id="historyGrid"></div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- Recipe Detail Modal -->
+    <div class="modal-backdrop" id="recipeModal" hidden>
+      <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-header">
+          <div>
+            <h3 id="modalTitle" class="modal-title"></h3>
+            <p id="modalMeta" class="modal-meta"></p>
+          </div>
+          <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close modal">
+            &times;
+          </button>
+        </div>
+
+        <div class="modal-body" id="modalBody"></div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary-pill" id="modalCloseSecondary">
+            Close
+          </button>
+          <button type="button" class="btn-compute btn-compute-sm" id="loadRecipeBtn">
+            Load into Cake Pricing
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add Custom Recipe Modal -->
+    <div class="modal-backdrop" id="newRecipeModal" hidden>
+      <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="newRecipeModalTitle">
+        <div class="modal-header">
+          <div>
+            <h3 id="newRecipeModalTitle" class="modal-title">Add New Dessert Recipe</h3>
+            <p class="modal-meta">Save a custom recipe preset using your current master ingredient list.</p>
+          </div>
+          <button type="button" class="modal-close" id="closeNewRecipeBtn" aria-label="Close modal">
+            &times;
+          </button>
+        </div>
+        <form id="newRecipeForm" class="modal-form">
+          <label class="form-field">
+            <span>Recipe Name</span>
+            <input type="text" id="customRecipeName" placeholder="e.g., Red Velvet Crinkles" required />
+          </label>
+          <div class="form-row-two">
+            <label class="form-field">
+              <span>Batch Yield</span>
+              <input type="text" id="customRecipeYield" placeholder="e.g., 24 pcs or 8-inch cake" required />
+            </label>
+            <label class="form-field">
+              <span>Labor Hours</span>
+              <input type="number" id="customRecipeHours" min="0.25" step="0.25" value="1.5" required />
+            </label>
+          </div>
+          <div class="form-field">
+            <span>Ingredients Used</span>
+            <div id="customRecipeIngredients" class="custom-recipe-ing-list"></div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn-secondary-pill" id="cancelNewRecipeBtn">Cancel</button>
+            <button type="submit" class="btn-compute btn-compute-sm">Save Recipe</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script defer src="./script.js"></script>
+  </body>
+</html>

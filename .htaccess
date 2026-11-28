@@ -1,0 +1,19 @@
+# Apache configuration for Tiny's Cake and Dessert (XAMPP)
+DirectoryIndex index.html
+Options -Indexes
+AddDefaultCharset UTF-8
+
+# Protect sensitive SQL, environment, and internal PHP helper files from direct HTTP access
+<FilesMatch "^(database\.sql|\.env.*|config\.php|config\.local\.php|db\.php)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+</IfModule>
